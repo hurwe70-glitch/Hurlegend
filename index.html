@@ -1,0 +1,984 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حب شمس ليجند بلاي - الموقع الرسمي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for celebrations -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fffdf5',
+                            100: '#fff9db',
+                            200: '#fff0ad',
+                            300: '#ffe170',
+                            400: '#ffd03c',
+                            500: '#f5bd07', /* الأصفر الذهبي لزهرة الشمس من الشعار */
+                            600: '#d19900',
+                            700: '#a37100',
+                            800: '#754e02',
+                            900: '#523403',
+                            dark: '#080706' /* أسود فاخر هادئ متناسق مع خلفية الكيس */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #080706;
+        }
+        /* خلفية شبكية ذهبية خفيفة تناسب فخامة الهوية البصرية */
+        .bg-pattern {
+            background-image: radial-gradient(rgba(245, 189, 7, 0.08) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+        .screen-transition {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-gray-100 min-h-screen bg-pattern flex flex-col justify-between overflow-x-hidden">
+
+    <!-- شريط التنقل العلوي -->
+    <header class="border-b border-brand-900/30 bg-brand-dark/95 backdrop-blur-md sticky top-0 z-50 px-4 py-3.5">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <!-- أيقونة زهرة الشمس التفاعلية (زر الدخول السري للمطور عند الضغط 5 مرات متتالية) -->
+                <div id="dev-secret-trigger" onclick="handleSecretClick()" class="bg-gradient-to-tr from-brand-500 to-amber-300 p-2 rounded-2xl text-brand-dark text-xl shadow-lg shadow-brand-500/10 flex items-center justify-center cursor-pointer select-none active:scale-95 transition-transform">
+                    <span class="text-2xl">🌻</span>
+                </div>
+                <div>
+                    <h1 class="text-base font-black text-white tracking-wide leading-none">حب شمس LEGEND PLAY</h1>
+                    <span class="text-[9px] text-brand-400 font-bold block mt-1 tracking-wider">المنصة الرسمية للسحوبات الفورية</span>
+                </div>
+            </div>
+            
+            <div class="flex gap-2">
+                <!-- تم إخفاء زر الإدارة والتحكم لضمان سرية المطور ومظهر رسمي للزبون -->
+                <span class="bg-brand-500/10 border border-brand-500/20 text-brand-400 text-[10px] px-3 py-1.5 rounded-full font-black">
+                    بث مباشر سحابي <i class="fa-solid fa-cloud text-[9px] mr-1 text-emerald-400"></i>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوى الموقع الأساسي -->
+    <main class="flex-grow flex items-center justify-center p-4">
+        
+        <!-- ========================================================================= -->
+        <!--                             واجهة المستخدم (الزبون)                       -->
+        <!-- ========================================================================= -->
+        <div id="user-view" class="w-full max-w-md screen-transition">
+            
+            <!-- شاشة إدخال الرمز المباشر (كبل تفتح) -->
+            <div id="screen-entry" class="bg-zinc-900/90 border border-zinc-800/65 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-24 -left-24 w-48 h-48 bg-brand-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-24 -right-24 w-48 h-48 bg-amber-500/5 rounded-full blur-3xl"></div>
+
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center gap-1.5 bg-brand-500/10 border border-brand-500/20 text-brand-400 text-[11px] px-4 py-1.5 rounded-full font-black mb-4">
+                        <i class="fa-solid fa-star text-xs animate-spin" style="animation-duration: 3s"></i> افتح واربح بطاقات ليجند بلاي 30g
+                    </div>
+                    <h2 class="text-2xl font-black text-white">أدخل رمز الحظ الثلاثي</h2>
+                    <p class="text-gray-400 text-xs mt-2.5 leading-relaxed">أدخل الـ 3 أرقام المطبوعة تحت الطبقة الرمادية داخل كيس حب شمس ليجند بلاي لتكشف عن هديتك فوراً!</p>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="flex flex-col items-center justify-center">
+                        <label class="text-[10px] text-zinc-500 font-bold mb-3 tracking-widest uppercase">الرمز المكون من 3 خانات</label>
+                        <input type="number" maxlength="3" id="three-digit-code" placeholder="•••" class="w-56 bg-zinc-950 border-2 border-zinc-800 focus:border-brand-500 text-white text-center text-5xl font-black rounded-2xl py-5 tracking-[0.4em] outline-none transition-all shadow-inner placeholder-zinc-800 font-mono" oninput="if(this.value.length > 3) this.value = this.value.slice(0,3);">
+                    </div>
+
+                    <button onclick="checkScratchCode()" class="w-full bg-gradient-to-r from-brand-500 to-amber-400 hover:from-brand-400 hover:to-amber-300 text-brand-dark font-black py-4 rounded-2xl shadow-lg shadow-brand-500/10 hover:shadow-brand-500/20 active:scale-[0.98] transition-all text-sm tracking-wide">
+                        اكشـف النتيجـة الآن <i class="fa-solid fa-sparkles mr-1.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شاشة الفوز الجديدة والمستقلة بالكامل -->
+            <div id="screen-win" class="hidden bg-zinc-900/95 border-2 border-brand-500/40 rounded-3xl p-6 shadow-2xl relative overflow-hidden text-center screen-transition">
+                <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-64 h-64 bg-brand-500/20 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 space-y-6 py-4">
+                    <div class="w-20 h-20 bg-brand-500/10 border border-brand-500/30 rounded-full flex items-center justify-center mx-auto text-4xl shadow-xl shadow-brand-500/5">
+                        🎁
+                    </div>
+
+                    <div>
+                        <span class="bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs px-3.5 py-1.5 rounded-full font-black inline-block">
+                            مبروووك! أنت رابح مع ليجند بلاي 🎉
+                        </span>
+                        <h2 class="text-3xl font-black text-white mt-4">يا لك من محظوظ!</h2>
+                        <p class="text-gray-400 text-xs mt-1.5">لقد ربحت جائزة مميزة في سحب حب شمس ليجند بلاي</p>
+                    </div>
+
+                    <div class="bg-gradient-to-b from-zinc-950 to-zinc-900 border border-brand-500/20 rounded-2xl p-6 shadow-inner">
+                        <span class="text-[10px] text-brand-400 font-bold tracking-widest block mb-2">جائزتـــــك هـــــي</span>
+                        <div id="win-prize-text" class="text-xl font-black text-brand-300 leading-relaxed">...</div>
+                    </div>
+
+                    <div class="bg-zinc-950 p-4 rounded-2xl border border-zinc-800/80 text-right space-y-3">
+                        <label class="block text-xs font-semibold text-gray-300">سجل رقم هاتفك فوراً لضمان تسليم جائزتك وتأكيدها:</label>
+                        <div class="relative">
+                            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"><i class="fa-solid fa-phone"></i></span>
+                            <input type="tel" id="winner-phone" placeholder="أدخل رقم هاتفك هنا" class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-500 text-white placeholder-zinc-600 rounded-xl py-2.5 pr-10 pl-3 text-sm outline-none transition animate-pulse">
+                        </div>
+                        <button onclick="submitWinnerContact()" class="w-full bg-brand-500 hover:bg-brand-400 text-zinc-950 font-bold py-2.5 rounded-xl text-xs transition duration-200">
+                            تأكيد وتسجيل معلومات الجائزة <i class="fa-solid fa-check-circle mr-1"></i>
+                        </button>
+                    </div>
+
+                    <button onclick="backToEntry()" class="text-xs text-gray-500 hover:text-gray-300 transition-all pt-2 block mx-auto underline">
+                        العودة وتجربة كود آخر
+                    </button>
+                </div>
+            </div>
+
+            <!-- شاشة الحظ الأوفر الجديدة والمستقلة بالكامل -->
+            <div id="screen-lose" class="hidden bg-zinc-900/95 border-2 border-zinc-800 rounded-3xl p-6 shadow-2xl relative overflow-hidden text-center screen-transition">
+                <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 space-y-6 py-6">
+                    <div class="w-20 h-20 bg-zinc-800 border border-zinc-700/60 rounded-full flex items-center justify-center mx-auto text-4xl shadow-md">
+                        🌻
+                    </div>
+
+                    <div>
+                        <span class="bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs px-3 py-1.5 rounded-full font-black inline-block">
+                            حظاً أوفر المرة القادمة
+                        </span>
+                        <h2 class="text-2xl font-bold text-white mt-4">حظاً أوفر لك!</h2>
+                        <p class="text-gray-400 text-xs mt-2 leading-relaxed">هذا الرمز لم يحالفه الحظ حالياً. لا تقلق، علب وأكياس حب شمس ليجند بلاي مليئة بالجوائز الثمينة وبانتظارك في المرة القادمة!</p>
+                    </div>
+
+                    <div class="bg-zinc-950/60 p-4 rounded-xl border border-zinc-800 text-xs text-zinc-500 leading-relaxed">
+                        تأكد من إدخال الأرقام الثلاثة المطبوعة تماماً على البطاقة الخاصة بك.
+                    </div>
+
+                    <button onclick="backToEntry()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-bold py-3.5 rounded-xl text-xs transition shadow-md">
+                        محاولة مجدداً بكود آخر <i class="fa-solid fa-rotate-left mr-1.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شاشة الحظر التلقائي عند التخمين المتكرر لحماية الأرقام -->
+            <div id="screen-blocked" class="hidden bg-zinc-900/95 border border-red-500/20 rounded-3xl p-6 shadow-2xl relative overflow-hidden text-center screen-transition">
+                <div class="space-y-6 py-8">
+                    <div class="w-16 h-16 bg-red-950/40 border border-red-900/50 rounded-2xl flex items-center justify-center text-red-500 text-3xl mx-auto shadow-inner">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-black text-red-400">تم تجميد المحاولات مؤقتاً!</h3>
+                        <p class="text-gray-400 text-xs mt-2 leading-relaxed">لحماية خصوصية ونزاهة السحب، تم حظر هذا الجهاز تلقائياً بسبب تكرار إدخال أكواد خاطئة. يرجى الانتظار حتى انتهاء مدة الحماية لضمان الأمان:</p>
+                    </div>
+                    <div id="blocked-countdown" class="text-3xl font-mono font-black text-white bg-zinc-950 py-3 rounded-xl border border-zinc-800 tracking-widest">
+                        59:59
+                    </div>
+                    <p class="text-[10px] text-zinc-600">سيتم تلقائياً فك القفل الأمني فور انتهاء العداد.</p>
+                </div>
+            </div>
+
+            <!-- نظام التنبيهات الداخلي التلقائي -->
+            <div id="toast" class="hidden absolute top-4 left-4 right-4 bg-zinc-800 border border-zinc-700 text-white text-xs px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center gap-2 transform translate-y-[-150%] transition duration-300">
+                <i id="toast-icon" class="fa-solid fa-circle-info text-brand-500"></i>
+                <span id="toast-msg" class="font-medium"></span>
+            </div>
+
+        </div>
+
+
+        <!-- ========================================================================= -->
+        <!--                             واجهة الإدارة والتحكم                         -->
+        <!-- ========================================================================= -->
+        <div id="admin-view" class="hidden w-full max-w-5xl bg-zinc-900/90 border border-zinc-800/80 rounded-3xl p-6 shadow-2xl relative overflow-hidden screen-transition">
+            
+            <!-- بوابة تسجيل الدخول السرية (محمية ومخفية تماماً بدون أي تلميحات) -->
+            <div id="admin-login-screen" class="space-y-6 py-10 max-w-md mx-auto text-center">
+                <div class="w-16 h-16 bg-zinc-800/60 border border-zinc-700 rounded-2xl flex items-center justify-center text-brand-500 text-2xl mx-auto shadow-inner">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold text-white">تسجيل دخول الإدارة (خاص بالمطور)</h2>
+                    <p class="text-xs text-gray-500 mt-1.5">أدخل كلمة مرور النظام السحابي لإدارة السحوبات</p>
+                </div>
+                <div>
+                    <input type="password" id="admin-password-input" placeholder="كلمة المرور السرية" class="w-full bg-zinc-950 border border-zinc-800 focus:border-brand-500 text-white text-center rounded-xl py-3 px-4 outline-none text-sm transition font-mono">
+                </div>
+                <button onclick="loginAdmin()" class="w-full bg-brand-500 hover:bg-brand-400 text-brand-dark font-bold py-3.5 rounded-xl text-xs transition shadow-lg">
+                    تأكيد الدخول الآمن للوحة التحكم
+                </button>
+            </div>
+
+            <!-- لوحة التحكم الحقيقية بعد الدخول -->
+            <div id="admin-workspace" class="hidden space-y-6">
+                
+                <!-- هيدر لوحة التحكم -->
+                <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 border-b border-zinc-800 pb-5">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg font-black text-white">لوحة تحكم المطور - حب شمس ليجند بلاي</h2>
+                            <span class="bg-brand-500/10 text-brand-400 border border-brand-500/30 text-[9px] px-2.5 py-0.5 rounded-full font-bold">متصل سحابياً <i class="fa-solid fa-wifi text-[8px] mr-0.5 text-emerald-400"></i></span>
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-1">قم بتعديل الجوائز، رصد الفائزين الحقيقيين وتغيير كلمة مرور الدخول لحماية أمان السحب.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="logoutAdmin()" class="px-4 py-1.5 bg-red-950/40 border border-red-900/30 hover:bg-red-950 text-red-400 text-xs rounded-lg font-bold transition">
+                            أغلق واخرج <i class="fa-solid fa-arrow-right-from-bracket mr-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- إحصائيات السحب السحابية المباشرة -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-zinc-950/50 border border-zinc-800 p-4 rounded-xl relative">
+                        <span class="text-[10px] text-gray-500 font-medium">الأكواد الرابحة النشطة</span>
+                        <div id="stat-total-prizes" class="text-xl font-bold text-white mt-1">0</div>
+                        <span class="text-[9px] text-brand-400 block mt-1"><i class="fa-solid fa-award ml-1"></i> محفوظة سحابياً</span>
+                    </div>
+                    <div class="bg-zinc-950/50 border border-zinc-800 p-4 rounded-xl relative">
+                        <span class="text-[10px] text-gray-500 font-medium">عمليات الكشف الإجمالية</span>
+                        <div id="stat-total-scans" class="text-xl font-bold text-white mt-1 font-mono">0</div>
+                        <span class="text-[9px] text-zinc-500 block mt-1">تلقائياً عبر المتصفحات</span>
+                    </div>
+                    <div class="bg-zinc-950/50 border border-zinc-800 p-4 rounded-xl relative">
+                        <span class="text-[10px] text-gray-500 font-medium text-emerald-400">هواتف الفائزين المستلمة</span>
+                        <div id="stat-winning-scans" class="text-xl font-bold text-emerald-400 mt-1 font-mono">0</div>
+                        <span id="stat-winning-percent" class="text-[9px] text-emerald-500 block mt-1">0% نسبة الفوز الكلي</span>
+                    </div>
+                    <div class="bg-zinc-950/50 border border-zinc-800 p-4 rounded-xl relative">
+                        <span class="text-[10px] text-red-400 font-medium">محاولات حظر أمني</span>
+                        <div id="stat-blocked-users" class="text-xl font-bold text-red-400 mt-1 font-mono">0</div>
+                        <span class="text-[9px] text-red-500 block mt-1"><i class="fa-solid fa-shield-halved ml-1"></i> تم صدها بنجاح</span>
+                    </div>
+                </div>
+
+                <!-- نافذة تأكيد داخلي بديلة عن الـ alert والـ confirm -->
+                <div id="admin-confirm-modal" class="hidden bg-zinc-950 border border-brand-500/20 p-4 rounded-xl flex flex-col sm:flex-row justify-between items-center gap-3">
+                    <span id="admin-confirm-text" class="text-xs text-gray-300">هل أنت متأكد من هذه العملية؟</span>
+                    <div class="flex gap-2">
+                        <button id="admin-confirm-yes" class="bg-brand-500 hover:bg-brand-400 text-brand-dark text-xs px-4 py-1.5 rounded font-black">تأكيد</button>
+                        <button id="admin-confirm-no" class="bg-zinc-800 hover:bg-zinc-700 text-gray-300 text-xs px-4 py-1.5 rounded font-bold">إلغاء</button>
+                    </div>
+                </div>
+
+                <!-- الأعمدة الرئيسية للوحة التحكم -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    
+                    <!-- العمود الأيمن: التحكم بأكواد السحب والجوائز وتعديل باسوورد الإدارة -->
+                    <div class="lg:col-span-7 bg-zinc-950/30 border border-zinc-800 p-5 rounded-xl space-y-6">
+                        <div class="space-y-4">
+                            <h3 class="text-xs font-bold text-white"><i class="fa-solid fa-edit ml-1 text-brand-500"></i> التحكم بقاعدة الأكواد الرابحة</h3>
+                            
+                            <div class="grid grid-cols-3 sm:grid-cols-12 gap-3 bg-zinc-950 p-4 rounded-xl border border-zinc-800/80">
+                                <div class="col-span-3 sm:col-span-3">
+                                    <label class="block text-[10px] text-gray-400 mb-1">الرمز الثلاثي</label>
+                                    <input type="number" id="admin-code-input" min="100" max="999" placeholder="407" class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-500 rounded-lg py-2 px-3 text-center text-xs font-bold text-white" oninput="if(this.value.length > 3) this.value = this.value.slice(0,3);">
+                                </div>
+                                <div class="col-span-3 sm:col-span-6">
+                                    <label class="block text-[10px] text-gray-400 mb-1">الجائزة المستحقة</label>
+                                    <input type="text" id="admin-prize-input" placeholder="مثال: بطاقة ليجند بلاي الفضية" class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-500 rounded-lg py-2 px-3 text-xs text-white">
+                                </div>
+                                <div class="col-span-3 sm:col-span-3 flex items-end">
+                                    <button onclick="savePrizeMapping()" class="w-full bg-brand-500 hover:bg-brand-400 text-brand-dark font-black py-2 rounded-lg text-[10px] transition">
+                                        حفظ الكود
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- جدول الأكواد الرابحة النشطة حالياً -->
+                        <div class="space-y-2">
+                            <h4 class="text-[11px] font-bold text-gray-500">لائحة الجوائز المسجلة في السحابة حالياً:</h4>
+                            <div class="overflow-y-auto max-h-[180px] rounded-lg border border-zinc-800 bg-zinc-950/40 text-xs">
+                                <table class="w-full text-right">
+                                    <thead class="bg-zinc-900 text-gray-400 sticky top-0">
+                                        <tr>
+                                            <th class="p-2.5">الكود الثلاثي</th>
+                                            <th class="p-2.5">الجائزة</th>
+                                            <th class="p-2.5 text-center">خيارات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-prizes-table-body" class="divide-y divide-zinc-800/40 text-gray-300">
+                                        <tr><td colspan="3" class="p-4 text-center text-zinc-600">جاري تحميل البيانات من السحابة...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- قسم تعديل الباسورد السري للإدارة لحماية خصوصيتك -->
+                        <div class="border-t border-zinc-800/60 pt-4 space-y-3">
+                            <h3 class="text-xs font-bold text-white"><i class="fa-solid fa-key ml-1 text-brand-500"></i> تعديل كلمة مرور المطور لضمان السرية</h3>
+                            <div class="flex gap-2">
+                                <input type="text" id="new-admin-password" placeholder="اكتب كلمة المرور الجديدة هنا" class="w-full bg-zinc-900 border border-zinc-800 focus:border-brand-500 rounded-lg py-2 px-3 text-xs text-white">
+                                <button onclick="changeAdminPassword()" class="bg-zinc-800 hover:bg-zinc-700 text-white text-xs px-4 rounded-lg font-bold transition whitespace-nowrap">
+                                    تحديث الرمز السري
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- العمود الأيسر: طلبات الفائزين المسجلة وسجل عمليات الكشف -->
+                    <div class="lg:col-span-5 bg-zinc-950/30 border border-zinc-800 p-5 rounded-xl space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xs font-bold text-white"><i class="fa-solid fa-list-check ml-1 text-brand-500"></i> أرقام هواتف الفائزين المسجلة</h3>
+                            <button onclick="triggerClearWinners()" class="text-[9px] text-zinc-500 hover:text-zinc-300 transition">مسح كافة الفائزين</button>
+                        </div>
+
+                        <div class="bg-zinc-950 rounded-lg border border-zinc-800 h-[150px] overflow-y-auto p-2 text-xs">
+                            <ul id="admin-winners-list" class="space-y-1.5">
+                                <li class="text-zinc-600 italic text-center py-4">لا توجد مطالبات جوائز مسجلة سحابياً حتى الآن.</li>
+                            </ul>
+                        </div>
+
+                        <div class="border-t border-zinc-800/60 pt-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="text-[11px] font-bold text-gray-400">سجل النشاط وحماية التخمين (مباشر):</h4>
+                                <button onclick="clearLogs()" class="text-[9px] text-zinc-600 hover:text-zinc-400">تفريغ</button>
+                            </div>
+                            <div id="admin-logs-container" class="bg-zinc-950 text-[10px] font-mono p-3 rounded-lg border border-zinc-800 h-[100px] overflow-y-auto space-y-1 scrollbar-thin">
+                                <!-- Logs -->
+                            </div>
+                        </div>
+
+                        <button onclick="resetSecurityLocks()" class="w-full bg-zinc-800 hover:bg-zinc-700 text-white text-xs py-2 rounded-lg font-bold transition">
+                            <i class="fa-solid fa-lock-open ml-1"></i> فك حظر كافة الأجهزة يدوياً
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- الفوتر السفلي للموقع الرسمي -->
+    <footer class="text-center py-4 border-t border-zinc-900/40 bg-zinc-950 text-zinc-600 text-[10px] mt-auto">
+        <p>© 2026 جميع الحقوق محفوظة لعلامة "حب شمس LEGEND PLAY". نظام السحب السحابي وحماية الأكواد الفوري الآمن.</p>
+    </footer>
+
+    <!-- Firebase Script Configuration (Firestore integration) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, collection, onSnapshot, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- تهيئة إعدادات فايربيس السحابية بشكل آمن وتلقائي ---
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // متغيرات تتبع حالة الاتصال والمستخدم الحالي
+        let currentUser = null;
+        let adminPassword = "legend2026"; // كلمة المرور الافتراضية الأولى
+
+        // --- المراجع والمسارات الصارمة لقاعدة البيانات طبقاً للقوانين الفنية ---
+        const prizesRef = collection(db, 'artifacts', appId, 'public', 'data', 'prizes');
+        const winnersRef = collection(db, 'artifacts', appId, 'public', 'data', 'winners');
+        const settingsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin');
+        const statsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'stats', 'global');
+
+        // --- تهيئة المصادقة السحابية أولاً ومراقبة التغييرات ---
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) {
+                console.error("خطأ في تسجيل الدخول التلقائي:", error);
+            }
+        };
+        initAuth();
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) {
+                // تفعيل المزامنة المباشرة لقاعدة البيانات فور التأكد من اتصال المستخدم بالسحابة
+                listenToPrizes();
+                listenToWinners();
+                listenToSettings();
+                listenToStats();
+            }
+        });
+
+        // --- قراءة وتحميل الجوائز بشكل مباشر ---
+        let localPrizeDatabase = {};
+        function listenToPrizes() {
+            onSnapshot(prizesRef, (snapshot) => {
+                localPrizeDatabase = {};
+                snapshot.forEach((doc) => {
+                    localPrizeDatabase[doc.id] = doc.data().prize;
+                });
+                renderPrizesTable();
+                updateStatsUI();
+            }, (error) => {
+                console.error("خطأ أثناء مزامنة الجوائز:", error);
+            });
+        }
+
+        // --- قراءة وتحميل الفائزين بشكل مباشر ---
+        let localWinnersRegister = [];
+        function listenToWinners() {
+            onSnapshot(winnersRef, (snapshot) => {
+                localWinnersRegister = [];
+                snapshot.forEach((doc) => {
+                    localWinnersRegister.push({
+                        id: doc.id,
+                        code: doc.data().code,
+                        prize: doc.data().prize,
+                        phone: doc.data().phone
+                    });
+                });
+                renderWinnersUI();
+                updateStatsUI();
+            }, (error) => {
+                console.error("خطأ أثناء مزامنة الفائزين:", error);
+            });
+        }
+
+        // --- قراءة ومزامنة الإعدادات العامة (كلمة مرور الإدارة الآمنة) ---
+        function listenToSettings() {
+            onSnapshot(settingsDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    adminPassword = docSnap.data().password || "legend2026";
+                } else {
+                    // إذا لم تكن موجودة بعد، قم بإنشائها افتراضياً
+                    setDoc(settingsDocRef, { password: "legend2026" });
+                }
+            }, (error) => {
+                console.error("خطأ في جلب إعدادات كلمة المرور:", error);
+            });
+        }
+
+        // --- قراءة ومزامنة إحصائيات السحب الإجمالية ---
+        let localStats = { totalScans: 0, winningScans: 0, blockedCount: 0 };
+        function listenToStats() {
+            onSnapshot(statsDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    localStats = docSnap.data();
+                } else {
+                    // إنشاء مستند الإحصائيات الافتراضي
+                    setDoc(statsDocRef, { totalScans: 0, winningScans: 0, blockedCount: 0 });
+                }
+                updateStatsUI();
+            }, (error) => {
+                console.error("خطأ في جلب إحصائيات النظام السحابي:", error);
+            });
+        }
+
+
+        // --- معالجة منطق واجهة العميل والأكواد ---
+        let deviceAttempts = {
+            failedCount: 0,
+            blockTime: null
+        };
+        let currentWinningCode = null;
+        let activeConfirmAction = null;
+
+        function checkDeviceLockState() {
+            if (!deviceAttempts.blockTime) return false;
+
+            const now = new Date();
+            const blockEnd = new Date(deviceAttempts.blockTime.getTime() + 60 * 60 * 1000); // حظر ساعة كاملة
+
+            if (now < blockEnd) {
+                showBlockedScreen(blockEnd);
+                return true;
+            } else {
+                deviceAttempts.failedCount = 0;
+                deviceAttempts.blockTime = null;
+                showUserScreen('screen-entry');
+                return false;
+            }
+        }
+
+        function showBlockedScreen(blockEnd) {
+            showUserScreen('screen-blocked');
+            const countdownElement = document.getElementById('blocked-countdown');
+
+            function updateTimer() {
+                const now = new Date();
+                const diff = blockEnd - now;
+
+                if (diff <= 0) {
+                    deviceAttempts.failedCount = 0;
+                    deviceAttempts.blockTime = null;
+                    showUserScreen('screen-entry');
+                    logMessage("انقضت فترة الحظر التلقائي لجهاز العميل.", "system");
+                    return;
+                }
+
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                countdownElement.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                setTimeout(updateTimer, 1000);
+            }
+
+            updateTimer();
+        }
+
+        async function checkScratchCode() {
+            if (checkDeviceLockState()) return;
+
+            const codeInput = document.getElementById('three-digit-code').value.trim();
+
+            if (!codeInput || codeInput.length !== 3 || isNaN(codeInput)) {
+                showToast("الرجاء إدخال رقم ثلاثي صحيح كالمطبوع بالبطاقة.", "error");
+                return;
+            }
+
+            // تحديث إحصائيات المحاولات سحابياً
+            localStats.totalScans++;
+            await setDoc(statsDocRef, localStats);
+
+            if (localPrizeDatabase[codeInput]) {
+                const prize = localPrizeDatabase[codeInput];
+                currentWinningCode = codeInput;
+                deviceAttempts.failedCount = 0;
+                
+                localStats.winningScans++;
+                await setDoc(statsDocRef, localStats);
+
+                logMessage(`محاولة ناجحة: كشف العميل الرقم الرابح [${codeInput}] وحصل على: "${prize}"`, "success");
+
+                document.getElementById('win-prize-text').innerText = prize;
+                document.getElementById('winner-phone').value = "";
+
+                showUserScreen('screen-win');
+                triggerConfetti();
+                
+            } else {
+                deviceAttempts.failedCount++;
+                const triesLeft = 3 - deviceAttempts.failedCount;
+                
+                logMessage(`محاولة خاطئة: إدخال الكود الخاسر [${codeInput}] (متبقي ${triesLeft} محاولات قبل القفل)`, "info");
+
+                if (deviceAttempts.failedCount >= 3) {
+                    deviceAttempts.blockTime = new Date();
+                    localStats.blockedCount++;
+                    await setDoc(statsDocRef, localStats);
+                    
+                    logMessage(`إنذار أمني: تم حظر الجهاز لتجاوزه حد التخمين الأقصى (3 محاولات خاطئة)`, "error");
+                    showToast("تم حظر جهازك مؤقتاً لحماية النظام من البرمجيات الخبيثة.", "error");
+                    
+                    setTimeout(() => {
+                        checkDeviceLockState();
+                    }, 400);
+                } else {
+                    showToast(`الرمز غير صحيح، تتبقى لك ${triesLeft} محاولات قبل حظر الجهاز!`, "error");
+                    showUserScreen('screen-lose');
+                }
+            }
+        }
+
+        async function submitWinnerContact() {
+            const phoneInput = document.getElementById('winner-phone').value.trim();
+            const phoneRegex = /^[0-9+]{8,15}$/;
+
+            if (!phoneInput || !phoneRegex.test(phoneInput)) {
+                showToast("الرجاء كتابة رقم هاتف صالح للاستخدام حتى نستطيع تفعيل جائزتك.", "error");
+                return;
+            }
+
+            const activePrize = localPrizeDatabase[currentWinningCode] || "جائزة مميزة";
+
+            // حفظ معلومات الفائز بشكل فوري ودائم في السحاب
+            const winnerDocRef = doc(winnersRef, `${phoneInput}_${currentWinningCode}`);
+            await setDoc(winnerDocRef, {
+                code: currentWinningCode,
+                prize: activePrize,
+                phone: phoneInput,
+                timestamp: new Date()
+            });
+
+            logMessage(`تسجيل بيانات الفائز: الهاتف [${phoneInput}] سجل على الجائزة الخاصة بالكود [${currentWinningCode}]`, "success");
+            showToast("تم تسجيل رقم هاتفك وجائزتك سحابياً بنجاح! سنتواصل معك قريباً.", "success");
+
+            currentWinningCode = null;
+            setTimeout(() => {
+                backToEntry();
+            }, 2500);
+        }
+
+        // --- مهام وإجراءات الإدارة والمزامنة السحابية ---
+        function loginAdmin() {
+            const passwordInput = document.getElementById('admin-password-input').value;
+            
+            if (passwordInput === adminPassword) {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-login-screen').classList.add('hidden');
+                document.getElementById('admin-workspace').classList.remove('hidden');
+                showToast("أهلاً بك في نظام السحابة والمطور!", "success");
+                logMessage("تم فتح لوحة تحكم المسؤول الفني بنجاح الموثق.", "system");
+            } else {
+                showToast("كلمة المرور خاطئة تماماً.", "error");
+                logMessage("فشل محاولة فتح الإدارة (باسورد خاطئ).", "error");
+            }
+        }
+
+        async function changeAdminPassword() {
+            const newPassword = document.getElementById('new-admin-password').value.trim();
+            if (!newPassword || newPassword.length < 5) {
+                showToast("يرجى كتابة كلمة مرور قوية لا تقل عن 5 خانات.", "error");
+                return;
+            }
+
+            // حفظ الباسورد السري الجديد في السحابة
+            await setDoc(settingsDocRef, { password: newPassword });
+            showToast("تم تحديث كلمة المرور وحفظها في السحابة بنجاح!", "success");
+            logMessage(`تحديث أمني: تم تغيير كلمة مرور لوحة التحكم بنجاح.`, "system");
+            document.getElementById('new-admin-password').value = "";
+        }
+
+        async function savePrizeMapping() {
+            const codeInput = document.getElementById('admin-code-input').value.trim();
+            const prizeInput = document.getElementById('admin-prize-input').value.trim();
+
+            if (!codeInput || codeInput.length !== 3 || isNaN(codeInput)) {
+                showToast("يرجى إدخال كود ثلاثي من 100 إلى 999.", "error");
+                return;
+            }
+
+            if (!prizeInput) {
+                showToast("يرجى كتابة اسم الجائزة الفائزة.", "error");
+                return;
+            }
+
+            // رفع وحفظ الرمز الرابح في السحاب
+            const docRef = doc(prizesRef, codeInput);
+            await setDoc(docRef, { prize: prizeInput });
+
+            showToast("تم حفظ الكود الرابح بنجاح في السحابة!", "success");
+            logMessage(`تعديل سحابي: تم تسجيل الكود الرابح [${codeInput}] بالجائزة: "${prizeInput}"`, "system");
+
+            document.getElementById('admin-code-input').value = "";
+            document.getElementById('admin-prize-input').value = "";
+        }
+
+        async function deletePrize(code) {
+            const docRef = doc(prizesRef, code);
+            await deleteDoc(docRef);
+            showToast("تم حذف الكود الرابح من السحابة بنجاح.", "info");
+            logMessage(`إجراء حذف: تم إزالة الكود الرابح [${code}] من قاعدة البيانات.`, "system");
+        }
+
+        async function clearWinners() {
+            // مسح جميع الفائزين من السحاب
+            for (const winner of localWinnersRegister) {
+                const docRef = doc(winnersRef, winner.id);
+                await deleteDoc(docRef);
+            }
+            showToast("تم تفريغ لائحة الفائزين سحابياً بالكامل.", "success");
+            logMessage("تم تصفير سجل هواتف الفائزين والجوائز المرتبطة بنجاح.", "system");
+        }
+
+        async function resetSecurityLocks() {
+            deviceAttempts.failedCount = 0;
+            deviceAttempts.blockTime = null;
+            localStats.blockedCount = 0;
+            await setDoc(statsDocRef, localStats);
+            showToast("تم فك حظر كافة الأجهزة الحالية وتحديث الأمان.", "success");
+            logMessage("تم تحرير قيود الأجهزة المقيدة أمنياً يدوياً.", "system");
+        }
+
+        // --- عرض وبناء واجهات النظام الرسومية ---
+        function renderPrizesTable() {
+            const tbody = document.getElementById('admin-prizes-table-body');
+            tbody.innerHTML = "";
+
+            const keys = Object.keys(localPrizeDatabase);
+
+            if (keys.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-zinc-600">قائمة الأكواد السحابية فارغة. أضف أكوادك الرابحة لتبدأ السحوبات الآن.</td></tr>`;
+                return;
+            }
+
+            keys.forEach(code => {
+                const prize = localPrizeDatabase[code];
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-zinc-900/50 border-b border-zinc-800/40 text-[11px]";
+                tr.innerHTML = `
+                    <td class="p-2.5 font-bold text-brand-400 font-mono text-xs tracking-wider">${code}</td>
+                    <td class="p-2.5 text-white">${prize}</td>
+                    <td class="p-2.5 text-center">
+                        <div class="flex justify-center gap-1">
+                            <button class="btn-edit px-2 py-1 bg-zinc-800 hover:bg-zinc-700 rounded text-[10px]" title="تعديل"><i class="fa-solid fa-edit"></i></button>
+                            <button class="btn-del px-2 py-1 bg-red-950/40 text-red-400 hover:bg-red-950 rounded text-[10px]" title="مسح"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </td>
+                `;
+
+                // ربط الأزرار بشكل آمن
+                tr.querySelector('.btn-edit').onclick = () => {
+                    document.getElementById('admin-code-input').value = code;
+                    document.getElementById('admin-prize-input').value = prize;
+                    document.getElementById('admin-prize-input').focus();
+                };
+
+                tr.querySelector('.btn-del').onclick = () => {
+                    showConfirmDialog(`هل ترغب بمسح الكود الرابح ${code}؟ سيتحول كوداً خاسراً تلقائياً.`, () => {
+                        deletePrize(code);
+                    });
+                };
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderWinnersUI() {
+            const list = document.getElementById('admin-winners-list');
+            list.innerHTML = "";
+
+            if (localWinnersRegister.length === 0) {
+                list.innerHTML = `<li class="text-zinc-600 italic text-center py-4">لا توجد مطالبات جوائز مسجلة سحابياً حتى الآن.</li>`;
+                return;
+            }
+
+            localWinnersRegister.forEach(w => {
+                const li = document.createElement('li');
+                li.className = "bg-zinc-900 border border-zinc-800 p-2.5 rounded-lg flex justify-between items-center text-[11px]";
+                li.innerHTML = `
+                    <div>
+                        <span class="text-white font-bold ml-1 tracking-wider">${w.phone}</span>
+                        <span class="text-zinc-500 font-mono">(كود: ${w.code})</span>
+                    </div>
+                    <span class="text-brand-400 font-bold">${w.prize}</span>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function updateStatsUI() {
+            const activePrizesCount = Object.keys(localPrizeDatabase).length;
+            document.getElementById('stat-total-prizes').innerText = activePrizesCount;
+            document.getElementById('stat-total-scans').innerText = localStats.totalScans;
+            document.getElementById('stat-winning-scans').innerText = localStats.winningScans;
+            document.getElementById('stat-blocked-users').innerText = localStats.blockedCount;
+
+            const winPercent = localStats.totalScans > 0 ? Math.round((localStats.winningScans / localStats.totalScans) * 100) : 0;
+            document.getElementById('stat-winning-percent').innerText = `${winPercent}% نسبة الفوز الكلي`;
+        }
+
+        function showConfirmDialog(message, callback) {
+            const modal = document.getElementById('admin-confirm-modal');
+            const textSpan = document.getElementById('admin-confirm-text');
+            const yesBtn = document.getElementById('admin-confirm-yes');
+            const noBtn = document.getElementById('admin-confirm-no');
+
+            textSpan.innerText = message;
+            modal.classList.remove('hidden');
+
+            yesBtn.onclick = function() {
+                callback();
+                modal.classList.add('hidden');
+            };
+
+            noBtn.onclick = function() {
+                modal.classList.add('hidden');
+            };
+        }
+
+        function triggerClearWinners() {
+            showConfirmDialog("هل أنت متأكد من رغبتك في مسح لائحة الهواتف المسجلة للفائزين بشكل نهائي من السحاب؟", () => {
+                clearWinners();
+            });
+        }
+
+        function triggerConfetti() {
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ffe170', '#f5bd07', '#ffffff']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ffe170', '#f5bd07', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        // جعل الدوال متاحة لواجهة المستخدم الرسومية عبر كائن window
+        window.checkScratchCode = checkScratchCode;
+        window.submitWinnerContact = submitWinnerContact;
+        window.loginAdmin = loginAdmin;
+        window.changeAdminPassword = changeAdminPassword;
+        window.savePrizeMapping = savePrizeMapping;
+        window.deletePrize = deletePrize;
+        window.triggerClearWinners = triggerClearWinners;
+        window.resetSecurityLocks = resetSecurityLocks;
+        window.backToEntry = backToEntry;
+    </script>
+
+    <!-- أكواد جافاسكريبت المساعدة لإدارة وتغيير الواجهات واللوج والدخول السري -->
+    <script>
+        let isAdminLoggedIn = false;
+
+        // متغيرات تتبع النقر المتتالي السري للمطور
+        let logoClicks = 0;
+        let lastClickTime = 0;
+
+        function handleSecretClick() {
+            const currentTime = new Date().getTime();
+            // يجب أن تكون النقرات متتالية وسريعة في غضون ثانية واحدة بين النقرة والأخرى
+            if (currentTime - lastClickTime < 1000) {
+                logoClicks++;
+            } else {
+                logoClicks = 1;
+            }
+            lastClickTime = currentTime;
+
+            // عند النقر السريع لـ 5 مرات يتم تحويل المطور للوحة التحكم والتحقق
+            if (logoClicks === 5) {
+                logoClicks = 0;
+                switchView('admin');
+                showToast("🛠️ تم الدخول للوضع المطور السري الموثق", "success");
+            }
+        }
+
+        function showUserScreen(screenId) {
+            const screens = ['screen-entry', 'screen-win', 'screen-lose', 'screen-blocked'];
+            screens.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        function backToEntry() {
+            document.getElementById('three-digit-code').value = "";
+            showUserScreen('screen-entry');
+        }
+
+        function switchView(target) {
+            const viewUser = document.getElementById('user-view');
+            const viewAdmin = document.getElementById('admin-view');
+
+            if (target === 'user') {
+                viewUser.classList.remove('hidden');
+                viewAdmin.classList.add('hidden');
+            } else {
+                viewUser.classList.add('hidden');
+                viewAdmin.classList.remove('hidden');
+                
+                if (isAdminLoggedIn) {
+                    document.getElementById('admin-login-screen').classList.add('hidden');
+                    document.getElementById('admin-workspace').classList.remove('hidden');
+                } else {
+                    document.getElementById('admin-login-screen').classList.remove('hidden');
+                    document.getElementById('admin-workspace').classList.add('hidden');
+                }
+            }
+        }
+
+        function showToast(message, type = "info") {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-msg');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.innerText = message;
+            
+            if (type === "success") {
+                toast.className = "absolute top-4 left-4 right-4 bg-emerald-950 border border-emerald-800 text-emerald-200 text-xs px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center gap-2 transform transition duration-300";
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400";
+            } else if (type === "error") {
+                toast.className = "absolute top-4 left-4 right-4 bg-red-950 border border-red-800 text-red-200 text-xs px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center gap-2 transform transition duration-300";
+                toastIcon.className = "fa-solid fa-circle-exclamation text-red-400";
+            } else {
+                toast.className = "absolute top-4 left-4 right-4 bg-zinc-800 border border-zinc-700 text-white text-xs px-4 py-3 rounded-xl shadow-2xl z-50 flex items-center gap-2 transform transition duration-300";
+                toastIcon.className = "fa-solid fa-circle-info text-brand-400";
+            }
+
+            toast.style.display = 'flex';
+            setTimeout(() => {
+                toast.style.transform = 'translateY(0)';
+            }, 50);
+
+            setTimeout(() => {
+                toast.style.transform = 'translateY(-150%)';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 300);
+            }, 3200);
+        }
+
+        function logMessage(text, type = "info") {
+            const container = document.getElementById('admin-logs-container');
+            if(!container) return;
+            const logEl = document.createElement('div');
+            
+            const now = new Date();
+            const timeStr = now.toTimeString().split(' ')[0];
+
+            let colorClass = "text-gray-400";
+            if (type === "success") colorClass = "text-emerald-400 font-bold";
+            if (type === "error") colorClass = "text-red-400 font-bold";
+            if (type === "system") colorClass = "text-brand-400";
+
+            logEl.className = `${colorClass} py-0.5 border-b border-zinc-900/30`;
+            logEl.innerHTML = `<span class="text-zinc-600">[${timeStr}]</span> ${text}`;
+            
+            container.appendChild(logEl);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('admin-login-screen').classList.remove('hidden');
+            document.getElementById('admin-workspace').classList.add('hidden');
+            document.getElementById('admin-password-input').value = "";
+            showToast("تم تسجيل الخروج وإعادة الإغلاق الأمني.", "info");
+            switchView('user');
+        }
+
+        function clearLogs() {
+            document.getElementById('admin-logs-container').innerHTML = `<div class="text-zinc-600 italic">تم مسح السجل من قبل الإدارة.</div>`;
+        }
+    </script>
+</body>
+</html>
+
+```
+
